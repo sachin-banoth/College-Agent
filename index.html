@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduMatch — AI College Admission Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="header-brand">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-text">
+        <span class="brand-name">EduMatch</span>
+        <span class="brand-sub">AI-POWERED ADMISSION AGENT</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-ghost" id="resetBtn" style="display:none" onclick="resetApp()">← New Search</button>
+    </div>
+  </header>
+
+  <!-- ===== HOME SCREEN ===== -->
+  <section class="screen active" id="screenHome">
+    <div class="home-wrapper">
+
+      <div class="home-badge">
+        <span class="pulse-dot"></span>
+        AI-Powered &nbsp;·&nbsp; Caste-wise Cutoff Analysis
+      </div>
+
+      <div class="floaters" aria-hidden="true">
+        <span class="floater f1">🏛️</span>
+        <span class="floater f2">📚</span>
+        <span class="floater f3">🎯</span>
+        <span class="floater f4">⭐</span>
+        <span class="floater f5">🔬</span>
+        <span class="floater f6">🏆</span>
+      </div>
+
+      <h1 class="home-title">
+        Find Your <span class="gradient-text">Perfect</span><br/>College Match
+      </h1>
+      <p class="home-sub">
+        Enter your rank, budget, caste category &amp; financial status.<br/>
+        Our AI agent finds the best colleges across India — tailored just for you.
+      </p>
+
+      <button class="btn-primary btn-large" onclick="showScreen('screenForm')">
+        Find My College &nbsp;→
+      </button>
+
+      <div class="home-stats">
+        <div class="stat-item">
+          <span class="stat-num">20+</span>
+          <span class="stat-label">Top Colleges</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Caste Categories</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">AI</span>
+          <span class="stat-label">Recommendations</span>
+        </div>
+      </div>
+
+      <div class="home-features">
+        <div class="feature-pill">🎯 Rank-based Matching</div>
+        <div class="feature-pill">🏷️ Caste Cutoff Eligibility</div>
+        <div class="feature-pill">💰 Scholarship Detection</div>
+        <div class="feature-pill">📍 Location Preferences</div>
+        <div class="feature-pill">🤖 AI Chat Counselor</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FORM SCREEN ===== -->
+  <section class="screen" id="screenForm">
+    <div class="form-wrapper">
+
+      <div class="form-header">
+        <button class="back-btn" onclick="showScreen('screenHome')">←</button>
+        <div>
+          <h2 class="form-title">Your Profile</h2>
+          <p class="form-sub">Tell us about yourself to get personalized recommendations</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-progress">
+          <div class="progress-step active" data-step="1">1</div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="2">2</div>
+          <div class="progress-line"></div>
+          <div class="progress-step" data-step="3">3</div>
+        </div>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label class="form-label">Your Full Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="inputName" class="form-input" placeholder="Enter your full name" oninput="validateForm()" />
+          </div>
+        </div>
+
+        <!-- Exam + Rank -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Entrance Exam</label>
+            <div class="input-wrap">
+              <span class="input-icon">📝</span>
+              <select id="inputExam" class="form-input form-select">
+                <option>JEE Advanced</option>
+                <option>JEE Mains</option>
+                <option>NEET</option>
+                <option>BITSAT</option>
+                <option>VITEEE</option>
+                <option>SRMJEEE</option>
+                <option>MET</option>
+                <option>CUET</option>
+                <option>State Merit</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Rank</label>
+            <div class="input-wrap">
+              <span class="input-icon">🏅</span>
+              <input type="number" id="inputRank" class="form-input" placeholder="e.g. 5000" min="1" oninput="validateForm()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Caste Category + Financial Status -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Caste / Reservation Category</label>
+            <div class="input-wrap">
+              <span class="input-icon">🏷️</span>
+              <select id="inputCaste" class="form-input form-select" onchange="updateCasteNotice(); validateForm()">
+                <option value="General">General (UR)</option>
+                <option value="BC">BC ( Backward Class)</option>
+                <option value="SC">SC (Scheduled Caste)</option>
+                <option value="ST">ST (Scheduled Tribe)</option>
+                <option value="EWS">EWS (Economically Weaker Section)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Financial Status</label>
+            <div class="input-wrap">
+              <span class="input-icon">💼</span>
+              <select id="inputFinancial" class="form-input form-select" onchange="validateForm()">
+                <option value="BPL">BPL (Below Poverty Line)</option>
+                <option value="Low">Low Income (≤ ₹2.5L/yr)</option>
+                <option value="Middle" selected>Middle Income (₹2.5L–8L/yr)</option>
+                <option value="High">High Income (&gt; ₹8L/yr)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic caste notice -->
+        <div class="caste-notice" id="casteNotice">
+          <span class="caste-notice-icon">ℹ️</span>
+          <span id="casteNoticeText">Cutoffs shown for <strong>General</strong> category. No rank relaxation.</span>
+        </div>
+
+        <!-- Budget -->
+        <div class="form-group">
+          <label class="form-label">Annual Budget (₹)</label>
+          <div class="input-wrap">
+            <span class="input-icon">💳</span>
+            <input type="number" id="inputBudget" class="form-input" placeholder="e.g. 200000" min="0" oninput="validateForm(); updateBudgetDisplay()" />
+          </div>
+          <div class="budget-display" id="budgetDisplay"></div>
+          <div class="budget-slider-wrap">
+            <input type="range" id="budgetSlider" class="budget-slider" min="10000" max="1000000" step="10000" value="200000" oninput="syncSlider()" />
+            <div class="slider-labels">
+              <span>₹10K</span><span>₹5L</span><span>₹10L</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location + Edu Category -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Preferred Location</label>
+            <div class="input-wrap">
+              <span class="input-icon">📍</span>
+              <select id="inputLocation" class="form-input form-select">
+                <option>All India</option>
+                <option>Maharashtra</option>
+                <option>Delhi</option>
+                <option>Tamil Nadu</option>
+                <option>Karnataka</option>
+                <option>Telangana</option>
+                <option>Uttar Pradesh</option>
+                <option>West Bengal</option>
+                <option>Rajasthan</option>
+                <option>Uttarakhand</option>
+                <option>Puducherry</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <div class="input-wrap">
+              <span class="input-icon">🎓</span>
+              <select id="inputCategory" class="form-input form-select">
+                <option>All</option>
+                <option selected>Engineering</option>
+                <option>Medical</option>
+                <option>Arts &amp; Science</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-full" id="searchBtn" onclick="runSearch()" disabled>
+          <span id="searchBtnText">🎯 Find My Best Colleges</span>
+        </button>
+
+        <p class="form-note">Your data stays private. No account required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS SCREEN ===== -->
+  <section class="screen" id="screenResults">
+    <div class="results-wrapper">
+
+      <!-- AI Banner -->
+      <div class="ai-banner" id="aiBanner">
+        <div class="ai-banner-icon">✨</div>
+        <div class="ai-banner-content">
+          <div class="ai-banner-label">AI Analysis</div>
+          <div class="ai-banner-text" id="aiAnalysisText">
+            <div class="loading-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-layout">
+
+        <!-- Left: College Cards -->
+        <div class="results-col">
+          <div class="results-header">
+            <div>
+              <h2 class="results-title" id="resultsTitle">Finding colleges…</h2>
+              <p class="results-sub">Ranked by match score · Click a card to expand</p>
+            </div>
+            <div class="sort-wrap">
+              <select class="sort-select" id="sortSelect" onchange="sortResults()">
+                <option value="match">Best Match</option>
+                <option value="fee_asc">Lowest Fee</option>
+                <option value="fee_desc">Highest Fee</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+          <div id="collegeList" class="college-list"></div>
+        </div>
+
+        <!-- Right: Chat -->
+        <div class="chat-col" id="chatCol">
+          <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div>
+              <div class="chat-name">Admission Counselor</div>
+              <div class="chat-status"><span class="online-dot"></span> Online</div>
+            </div>
+            <button class="chat-clear" onclick="clearChat()" title="Clear chat">🗑</button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <div class="chat-suggestions" id="chatSuggestions">
+            <button class="suggest-btn" onclick="sendSuggestion(this)">What cutoff applies to my caste?</button>
+            <button class="suggest-btn" onclick="sendSuggestion(this)">Am I eligible for a scholarship?</button>
+            <button class="suggest-btn" onclick="sendSuggestion(this)">Best college for CSE?</button>
+            <button class="suggest-btn" onclick="sendSuggestion(this)">Placement packages?</button>
+          </div>
+
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Ask about cutoffs, scholarships, fees…" onkeydown="if(event.key==='Enter') sendChat()" />
+            <button class="chat-send-btn" id="chatSendBtn" onclick="sendChat()">→</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
